@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FreeCVMaker</title>
+  <meta name="description" content="A free, private CV builder that runs entirely in your browser.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='2' width='22' height='28' rx='3' fill='%23353562'/%3E%3Cpath d='M10 10h12M10 15h12M10 20h8' stroke='white' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/cv.css">
+  <link rel="stylesheet" href="css/landing.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body data-view="edit" data-page="landing">
+  <header class="topbar">
+    <a class="brand dashboard-only" href="#/" title="FreeCVMaker home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="2" width="22" height="28" rx="3"/><path d="M10 10h12M10 15h12M10 20h8"/></svg>
+      <span>FreeCVMaker</span>
+    </a>
+    <div class="doc-title editor-only">
+      <a class="btn btn-dark back-btn" href="#/cvs" id="back-to-list"></a>
+      <input class="doc-name" id="doc-name" aria-label="CV name" placeholder="Untitled CV" maxlength="60" autocomplete="off">
+    </div>
+    <div class="topbar-actions editor-only">
+      <div class="btn-group">
+        <button type="button" class="btn btn-dark icon-btn" id="undo" title="Undo (Ctrl+Z)" aria-label="Undo"></button>
+        <button type="button" class="btn btn-dark icon-btn" id="redo" title="Redo (Ctrl+Y)" aria-label="Redo"></button>
+      </div>
+      <details class="menu" id="file-menu">
+        <summary class="btn btn-dark">File</summary>
+        <div class="menu-panel">
+          <button type="button" data-menu="export-json">Download backup copy</button>
+          <button type="button" data-menu="import-json">Replace with an existing CV…</button>
+          <hr>
+          <button type="button" data-menu="load-default">Reset to default CV</button>
+          <button type="button" data-menu="start-blank">Start a blank CV</button>
+        </div>
+      </details>
+      <input type="file" id="import-input" accept=".pdf,.docx,.doc,.json,application/pdf,application/json" hidden>
+      <button type="button" class="btn btn-primary" id="download-pdf"></button>
+    </div>
+  </header>
+
+  <!-- Landing page (#/) ------------------------------------------------------>
+  <main class="landing landing-only" id="landing" aria-labelledby="landing-title">
+    <div class="landing-glow landing-glow--one" aria-hidden="true"></div>
+    <div class="landing-glow landing-glow--two" aria-hidden="true"></div>
+    <div class="landing-grid-bg" aria-hidden="true"></div>
+
+    <nav class="landing-nav" aria-label="Main">
+      <a class="landing-logo" href="#/">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="2" width="22" height="28" rx="3"/><path d="M10 10h12M10 15h12M10 20h8"/></svg>
+        <span>FreeCVMaker</span>
+      </a>
+      <a class="landing-btn landing-btn--small" href="#/cvs">Get started</a>
+    </nav>
+
+    <section class="landing-hero">
+      <div class="landing-hero-text">
+        <p class="landing-pill landing-in" style="--delay: 0ms"><span class="landing-dot"></span> No sign-up · No watermark · No catch</p>
+        <h1 id="landing-title" class="landing-in" style="--delay: 120ms">
+          Don’t worry,<br>it’s <em>free.</em>
+        </h1>
+        <p class="landing-lead landing-in" style="--delay: 240ms">
+          Build a clean, professional CV in minutes. No accounts, no paywall waiting at the download button.
+          Just you and your story, on a page that looks the part.
+        </p>
+        <div class="landing-cta landing-in" style="--delay: 360ms">
+          <a class="landing-btn" href="#/cvs">Get started <span class="landing-arrow" aria-hidden="true">→</span></a>
+          <a class="landing-link" href="#landing-features">See what you get</a>
+        </div>
+        <p class="landing-note landing-in" style="--delay: 480ms">🔒 Your CV stays in your browser. Nothing is uploaded.</p>
+      </div>
+
+      <div class="landing-visual landing-in" style="--delay: 300ms" aria-hidden="true">
+        <div class="mock-paper">
+          <div class="mock-name"></div>
+          <div class="mock-contact"><span></span><span></span><span></span></div>
+          <div class="mock-section">
+            <div class="mock-heading"></div>
+            <div class="mock-line" style="--w: 92%; --i: 1"></div>
+            <div class="mock-line" style="--w: 78%; --i: 2"></div>
+          </div>
+          <div class="mock-section">
+            <div class="mock-heading"></div>
+            <div class="mock-row"><div class="mock-date"></div><div class="mock-title" style="--i: 3"></div></div>
+            <div class="mock-bullet" style="--w: 86%; --i: 4"></div>
+            <div class="mock-bullet" style="--w: 72%; --i: 5"></div>
+            <div class="mock-bullet" style="--w: 80%; --i: 6"></div>
+          </div>
+          <div class="mock-section">
+            <div class="mock-heading"></div>
+            <div class="mock-row"><div class="mock-date"></div><div class="mock-title" style="--i: 7"></div></div>
+            <div class="mock-bullet" style="--w: 90%; --i: 8"></div>
+            <div class="mock-bullet" style="--w: 64%; --i: 9"></div>
+          </div>
+          <div class="mock-section">
+            <div class="mock-heading"></div>
+            <div class="mock-line" style="--w: 84%; --i: 10"></div>
+            <div class="mock-line" style="--w: 70%; --i: 11"></div>
+          </div>
+        </div>
+        <div class="mock-chip mock-chip--one">✓ PDF ready</div>
+        <div class="mock-chip mock-chip--two">₦0 · $0 · £0</div>
+        <div class="mock-chip mock-chip--three">Saved privately</div>
+      </div>
+    </section>
+
+    <div class="landing-marquee" aria-hidden="true">
+      <div class="landing-marquee-track">
+        <span>Free forever</span><span>No sign-up</span><span>No watermark</span><span>Selectable-text PDF</span>
+        <span>Import your old CV</span><span>Live A4 preview</span><span>Up to 10 CVs</span><span>Works on any device</span>
+        <span>Free forever</span><span>No sign-up</span><span>No watermark</span><span>Selectable-text PDF</span>
+        <span>Import your old CV</span><span>Live A4 preview</span><span>Up to 10 CVs</span><span>Works on any device</span>
+      </div>
+    </div>
+
+    <section class="landing-section" id="landing-features" aria-labelledby="features-title">
+      <h2 id="features-title" class="landing-reveal">Everything you need.<br><span>Nothing you have to pay for.</span></h2>
+      <div class="landing-features">
+        <article class="landing-card landing-reveal">
+          <div class="landing-card-icon">👀</div>
+          <h3>Live preview</h3>
+          <p>See your CV on real A4 pages as you type, with clean page breaks.</p>
+        </article>
+        <article class="landing-card landing-reveal">
+          <div class="landing-card-icon">📄</div>
+          <h3>Bring your old CV</h3>
+          <p>Import a PDF or Word file and we’ll sort it into sections for you.</p>
+        </article>
+        <article class="landing-card landing-reveal">
+          <div class="landing-card-icon">⬇️</div>
+          <h3>Download as PDF</h3>
+          <p>Real, selectable text that application systems can read. No watermark.</p>
+        </article>
+        <article class="landing-card landing-reveal">
+          <div class="landing-card-icon">🎨</div>
+          <h3>Make it yours</h3>
+          <p>Two layouts, a dozen fonts, your own colours, spacing and margins.</p>
+        </article>
+        <article class="landing-card landing-reveal">
+          <div class="landing-card-icon">🗂️</div>
+          <h3>Up to 10 CVs</h3>
+          <p>Keep a version for every application, and duplicate one in a click.</p>
+        </article>
+        <article class="landing-card landing-reveal">
+          <div class="landing-card-icon">🔒</div>
+          <h3>Private by design</h3>
+          <p>No account and no servers. Your CV is saved only in your browser.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="landing-section" aria-labelledby="steps-title">
+      <h2 id="steps-title" class="landing-reveal">Three steps. That’s it.</h2>
+      <ol class="landing-steps">
+        <li class="landing-reveal"><span class="landing-step-num">1</span><h3>Start</h3><p>Begin from a blank template, or import the CV you already have.</p></li>
+        <li class="landing-reveal"><span class="landing-step-num">2</span><h3>Fill it in</h3><p>Fields fit each section, with calendars for dates and one box per bullet.</p></li>
+        <li class="landing-reveal"><span class="landing-step-num">3</span><h3>Download</h3><p>Save a polished PDF and send it off. Come back and edit any time.</p></li>
+      </ol>
+    </section>
+
+    <section class="landing-final landing-reveal" aria-labelledby="final-title">
+      <h2 id="final-title">Ready when you are.</h2>
+      <p>It’s free today, and it’ll still be free tomorrow.</p>
+      <a class="landing-btn" href="#/cvs">Get started <span class="landing-arrow" aria-hidden="true">→</span></a>
+    </section>
+
+    <footer class="landing-footer">
+      <span>FreeCVMaker</span>
+      <span>Free and open source · Made with care</span>
+    </footer>
+  </main>
+
+  <main class="dashboard dashboard-only" id="dashboard" aria-labelledby="dashboard-title">
+    <div class="dashboard-inner">
+      <header class="dashboard-head">
+        <div>
+          <h1 id="dashboard-title">My CVs</h1>
+          <p class="dashboard-sub" id="dashboard-count"></p>
+        </div>
+        <div class="dashboard-actions">
+          <button type="button" class="btn btn-light" data-dash="import"></button>
+          <button type="button" class="btn btn-primary" data-dash="new"></button>
+          <input type="file" id="dashboard-import" accept=".pdf,.docx,.doc,.json,application/pdf,application/json" hidden>
+        </div>
+      </header>
+      <ul class="cv-grid" id="cv-grid"></ul>
+    </div>
+  </main>
+
+  <nav class="view-tabs editor-only" aria-label="Switch view">
+    <button type="button" data-view-tab="edit">Edit</button>
+    <button type="button" data-view-tab="preview">Preview</button>
+  </nav>
+
+  <main class="workspace editor-only">
+    <aside class="editor-pane" id="editor-pane" aria-label="CV editor">
+      <div class="editor" id="editor"></div>
+    </aside>
+
+    <section class="preview-pane" aria-label="CV preview">
+      <div class="style-bar" id="style-bar">
+        <label class="ctl">
+          <span class="ctl-label">Layout</span>
+          <select data-style="layout"></select>
+        </label>
+        <label class="ctl">
+          <span class="ctl-label">Font</span>
+          <select data-style="font"></select>
+        </label>
+        <label class="ctl">
+          <span class="ctl-label">Subtitles</span>
+          <select data-style="subtitleStyle"></select>
+        </label>
+        <label class="ctl">
+          <span class="ctl-label">Size</span>
+          <span class="ctl-row"><input type="number" data-style="fontSize" min="8" max="14" step="0.5"> pt</span>
+        </label>
+        <label class="ctl">
+          <span class="ctl-label">Line spacing <output data-output="lineHeight"></output></span>
+          <input type="range" data-style="lineHeight" min="1" max="2" step="0.05">
+        </label>
+        <label class="ctl">
+          <span class="ctl-label">Margins <output data-output="margin"></output></span>
+          <input type="range" data-style="margin" min="8" max="30" step="1">
+        </label>
+        <div class="ctl">
+          <span class="ctl-label">Accent</span>
+          <span class="ctl-row swatches" id="swatches">
+            <input type="color" data-style="accent" aria-label="Custom accent colour">
+          </span>
+        </div>
+        <span class="page-count" id="page-count"></span>
+      </div>
+      <div class="preview-scroll" id="preview-scroll">
+        <div class="pages cv" id="pages"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Off-screen copy of the CV used to measure block heights for pagination. -->
+  <div class="cv measure" id="measure" aria-hidden="true"></div>
+
+  <dialog class="dialog" id="pdf-dialog">
+    <form method="dialog">
+      <h2>Save as PDF</h2>
+      <p>Your browser's print window will open. To get a PDF with selectable text:</p>
+      <ol>
+        <li>Set <strong>Destination</strong> to <strong>Save as PDF</strong>.</li>
+        <li class="dialog-warning">Don't choose <strong>Microsoft Print to PDF</strong>. It turns your text into pictures of text, so it can't be selected or read by application systems, and hyphens and dashes look bold.</li>
+        <li>Set <strong>Paper size</strong> to <strong>A4</strong> and <strong>Margins</strong> to <strong>Default</strong> or <strong>None</strong>.</li>
+        <li>Turn <strong>Headers and footers</strong> off.</li>
+      </ol>
+      <label class="check"><input type="checkbox" name="dont-show"> Don't show this again</label>
+      <div class="dialog-actions">
+        <button type="submit" class="btn btn-light" value="cancel">Cancel</button>
+        <button type="submit" class="btn btn-primary" value="print">Continue</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

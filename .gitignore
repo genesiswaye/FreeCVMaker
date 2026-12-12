@@ -1,0 +1,13 @@
+# OS / editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Local editor/tool settings
+.claude/
+
+# Exported CVs you don't want committed
+*.pdf
+*-cv.json
