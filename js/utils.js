@@ -40,7 +40,7 @@ export function downloadFile(filename, content, type = 'application/json') {
   document.body.append(a);
   a.click();
   a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  setTimeout(() => URL.revokeObjectURL(url), 60_000); // phones can take a while to read it
 }
 
 export function slugify(text) {

@@ -21,7 +21,7 @@ No accounts, no server, no build step: just static HTML, CSS and JavaScript.
 - **Style controls:** font (Times New Roman plus 12 Google Fonts), subtitle style (bold, regular, italic, or the layout's default), font size, line spacing, accent colour and page margins.
 - **Hide a section** from the CV without deleting it (eye icon).
 - **One-line entries**: skills and languages always show as "**Title:** subtitle" on one line; certifications, awards and custom sections can too.
-- **PDF export** through the browser's print dialog. The text stays real text, so it is selectable and searchable and ATS-friendly, with no watermark or page headers.
+- **PDF export** through the browser's print dialog on computers, or as a ready-made file on phones and tablets. The text stays real text, so it is selectable and searchable and ATS-friendly, with no watermark or page headers.
 - **Autosave** of every CV to your browser's `localStorage`, plus **undo/redo** (buttons, or Ctrl+Z / Ctrl+Y outside text fields).
 - **Import an existing CV** from a PDF or Word document (.docx). The text is read in your browser and sorted into sections, entries, dates and bullet points as a best guess, which you then check. The file is never uploaded; the PDF reader ([pdf.js](https://mozilla.github.io/pdf.js/)) is loaded from a CDN the first time you import a PDF. Older `.doc` files and scanned PDFs (images of text) can't be read.
 - **Backup copies**: download a CV as a file (JSON) and import it again later, on another device or browser. Backups restore exactly.
@@ -38,6 +38,10 @@ python serve.py
 Then open <http://localhost:8080>. `serve.py` is the same as `python -m http.server`, except that it tells the browser not to cache files, so edits to the code show up on a normal reload. With a plain static server, the browser may keep using old CSS or JavaScript until you hard-reload (Ctrl+Shift+R).
 
 ## Exporting a PDF
+
+On a phone or tablet, tap the download button, then **Save PDF** or **Share**. The app makes the file itself, because many phone browsers can't print to PDF. If nothing is saved, the site is probably open inside another app (such as WhatsApp or Instagram); open it in Chrome or Safari instead.
+
+On a computer:
 
 1. Click **Download PDF**.
 2. In the print dialog, set **Destination** to **Save as PDF**. Don't use **Microsoft Print to PDF**: it converts the text into drawn shapes, so the PDF has no selectable text (application tracking systems can't read it) and thin strokes like hyphens and dashes come out looking bold.
@@ -110,7 +114,8 @@ js/
   preview.js          CV → blocks → measured, paginated A4 pages
   styleControls.js    Layout, font, size, spacing, margin and accent controls
   fonts.js            Font catalogue and on-demand Google Fonts loading
-  io.js               Backup copies (JSON) and PDF printing
+  io.js               Backup copies (JSON), PDF printing and the phone download sheet
+  pdf.js              Makes the PDF file on phones and tablets (pdf-lib, loaded from a CDN)
   landing.js          Landing page scroll animations
   importers.js        Reading PDF, Word (.docx) and backup files
   cvParser.js         Sorting imported text into sections and entries

@@ -29,6 +29,8 @@
   line-height: var(--cv-lh);
   text-align: left;
   -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%; /* phones must not enlarge the text */
+  text-size-adjust: 100%;
 }
 
 .page--measure { height: auto; overflow: visible; }

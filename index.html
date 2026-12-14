@@ -276,5 +276,21 @@
       </div>
     </form>
   </dialog>
+
+  <!-- Phones and tablets: the PDF is made by the app (js/pdf.js) -->
+  <dialog class="dialog" id="pdf-file-dialog" aria-labelledby="pdf-file-title">
+    <form method="dialog">
+      <h2 id="pdf-file-title">Download PDF</h2>
+      <p data-pdf-status role="status"></p>
+      <div data-pdf-ready hidden>
+        <div class="pdf-file-actions">
+          <a class="btn btn-primary" data-pdf-save>Save PDF</a>
+          <button type="button" class="btn btn-light" data-pdf-share>Share…</button>
+        </div>
+        <p class="dialog-note">Nothing saved? If you opened this site inside another app, such as WhatsApp or Instagram, that app may block downloads. Open the site in Chrome or Safari instead. CVs are kept separately in each browser.</p>
+      </div>
+      <div class="dialog-actions"><button type="submit" class="btn btn-light">Close</button></div>
+    </form>
+  </dialog>
 </body>
 </html>

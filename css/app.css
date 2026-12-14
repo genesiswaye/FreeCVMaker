@@ -362,6 +362,12 @@ a.btn-light { color: var(--text); }
 .dialog p, .dialog ol { margin: 0 0 14px; line-height: 1.5; font-size: 15px; }
 .dialog ol { padding-left: 20px; }
 .dialog-warning { color: var(--danger); }
+.dialog-note { color: var(--text-muted); font-size: 13px !important; }
+.pdf-file-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+.pdf-file-actions .btn { flex: 1; justify-content: center; height: 46px; }
+/* Where js/pdf.js lays out the pages it copies */
+.pdf-host { position: absolute; top: 0; left: -10000px; width: 210mm; pointer-events: none; }
+
 .dialog-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 8px; }
 
 /* Dashboard (My CVs) ------------------------------------------------------ */

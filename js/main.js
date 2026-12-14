@@ -13,7 +13,7 @@ import { initLanding } from './landing.js';
 import { renderEditor, bindEditor, revealField } from './editor.js';
 import { createPreview } from './preview.js';
 import { initStyleControls } from './styleControls.js';
-import { exportJson, printPdf } from './io.js';
+import { exportJson, needsPdfFile, printPdf, savePdfFile } from './io.js';
 import { readCvFile } from './importers.js';
 import { loadFont } from './fonts.js';
 import { debounce, escapeHtml } from './utils.js';
@@ -198,6 +198,10 @@ function showImportNotice(fileName) {
 const pdfButton = $('#download-pdf');
 pdfButton.innerHTML = `${icon('download')}<span>Download PDF</span>`;
 pdfButton.addEventListener('click', async () => {
+  if (needsPdfFile()) {
+    savePdfFile(store.get(), $('#pdf-file-dialog'));
+    return;
+  }
   cancelAnimationFrame(frame);
   await loadFont(store.get().style.font);
   preview.render(store.get());
